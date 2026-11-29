@@ -3,6 +3,10 @@
     xmlns:tools="http://schemas.android.com/tools">
     <!-- Internet on vaja, et küsida toote infot Open Food Factsist -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Kaamera ribakoodi skaneerimiseks. required=false, et rakendus
+     paigalduks ka kaamerata seadmele (saab koodi käsitsi sisestada) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
 
     <application
         android:allowBackup="true"
