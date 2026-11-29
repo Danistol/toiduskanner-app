@@ -39,7 +39,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 
 // Skanner (Vaiko), 1. etapp: kaamerapilt ja kaamera loa küsimine.
-// Ribakoodi tuvastus (ML Kit) tuleb järgmises etapis.
+// Ribakoodi tuvastus (ML Kit) tuleb järgmisena.
 // Käsitsi sisestamine jääb alles, sest emulaatoris on kaameraga raske testida.
 @Composable
 fun ScannerScreen(onBarcodeFound: (String) -> Unit) {
