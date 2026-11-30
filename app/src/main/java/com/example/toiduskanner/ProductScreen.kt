@@ -4,7 +4,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -18,8 +21,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 // Tooteleht (Daniil). Küsib Open Food Factsist toote ribakoodi järgi,
-// näitab toote nime ja brändi ning annab leitud toote ajaloole.
-// Ülejäänud andmed tulevad järgmistes etappides.
+// näitab toote andmeid ning annab leitud toote ajaloole.
 @Composable
 fun ProductScreen(
     barcode: String,
@@ -49,27 +51,67 @@ fun ProductScreen(
     // Olekumuutujast ei saa otse kontrollida, kas see on null, seega kopeerime selle
     val loadedProduct = product
 
+    // verticalScroll laseb pikka lehte kerida
     Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        Button(onClick = onBack) {
+            Text("Tagasi")
+        }
+
         if (isLoading) {
             Text("Laadin...")
         } else if (loadedProduct == null) {
             Text("Toodet ei leitud")
             Text("Ribakood: $barcode")
         } else {
-            if (loadedProduct.name.isBlank()) {
-                Text("Nimi puudub")
-            } else {
-                Text(loadedProduct.name)
-            }
-            Text("Bränd: " + loadedProduct.brand)
-            Text("Ribakood: $barcode")
-        }
-
-        Button(onClick = onBack) {
-            Text("Tagasi")
+            ProductDetails(loadedProduct)
         }
     }
+}
+
+// Näitab leitud toote andmeid.
+@Composable
+private fun ProductDetails(product: Product) {
+    if (product.name.isBlank()) {
+        Text("Nimi puudub", style = MaterialTheme.typography.titleLarge)
+    } else {
+        Text(product.name, style = MaterialTheme.typography.titleLarge)
+    }
+    Text("Bränd: " + product.brand)
+    Text("Ribakood: " + product.barcode)
+
+    Text("Koostis", style = MaterialTheme.typography.titleMedium)
+    if (product.ingredients.isBlank()) {
+        Text("Andmed puuduvad")
+    } else {
+        Text(product.ingredients)
+    }
+
+    Text("Allergeenid", style = MaterialTheme.typography.titleMedium)
+    if (product.allergens.isBlank()) {
+        Text("Pole märgitud")
+    } else {
+        Text(product.allergens)
+    }
+
+    Text("Toitumisinfo 100 g kohta", style = MaterialTheme.typography.titleMedium)
+    Text(nutritionLine("Energia", product.kcal, "kcal"))
+    Text(nutritionLine("Rasv", product.fat, "g"))
+    Text(nutritionLine("Süsivesikud", product.carbs, "g"))
+    Text(nutritionLine("Suhkrud", product.sugars, "g"))
+    Text(nutritionLine("Valk", product.protein, "g"))
+    Text(nutritionLine("Sool", product.salt, "g"))
+}
+
+// Teeb ühe toitumisinfo rea. Kui arvu pole, ütleb, et andmed puuduvad.
+private fun nutritionLine(name: String, value: Double?, unit: String): String {
+    if (value == null) {
+        return name + ": andmed puuduvad"
+    }
+    return name + ": " + String.format("%.1f", value) + " " + unit
 }
