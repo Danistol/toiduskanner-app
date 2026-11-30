@@ -67,15 +67,20 @@ fun AppNav(appViewModel: AppViewModel = viewModel()) {
             composable("history") {
                 HistoryScreen(
                     history = uiState.history,
-                    onOpenProduct = { barcode -> navController.navigate("product/$barcode") }
+                    onOpenProduct = { barcode -> navController.navigate("product/$barcode") },
+                    onDeleteProduct = { barcode -> appViewModel.onDeleteProduct(barcode) },
+                    onClearHistory = { appViewModel.onClearHistory() }
                 )
             }
         }
     }
 }
 
-private fun NavController.goTab(r: String) = navigate(r) {
-    popUpTo(graph.findStartDestination().id) { saveState = true }
-    launchSingleTop = true
-    restoreState = true
+// Avab alumise riba vahelehe. Vahelehe peal avatud tooteleht pannakse kinni.
+// Olekut me ei salvesta ega taasta, muidu avaks "Ajalugu" vana tootelehe uuesti.
+private fun NavController.goTab(r: String) {
+    navigate(r) {
+        popUpTo(graph.findStartDestination().id)
+        launchSingleTop = true
+    }
 }

@@ -1,6 +1,7 @@
 package com.example.toiduskanner
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -13,15 +14,47 @@ data class AppUiState(
 //Jagatud ViewModel. Olekut saab muuta ainult siin (MutableStateFlow on privaatne),
 // ekraanid näevad seda ainult lugemiseks (StateFlow).
 
-class AppViewModel : ViewModel() {
+// AndroidViewModel annab meile Application objekti, mida on vaja telefoni salvestamiseks
+class AppViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val _uiState = MutableStateFlow(AppUiState())
+    private val historyStorage = HistoryStorage(application)
+
+    // Rakenduse käivitamisel loeme salvestatud ajaloo sisse
+    private val _uiState = MutableStateFlow(AppUiState(history = historyStorage.load()))
     val uiState: StateFlow<AppUiState> = _uiState.asStateFlow()
 
-    //Syndmus: tooteleht laadis toote. Lisame selle ajaloo algusesse, sama toode ei tule kaks korda.
+    //Syndmus: tooteleht laadis toote. Lisame selle ajaloo algusesse, et sama toode ei tule kaks korda.
     fun onProductLoaded(product: Product) {
         _uiState.update { state ->
-            state.copy(history = listOf(product) + state.history.filter { it.barcode != product.barcode })
+            val otherProducts = state.history.filter { oldProduct ->
+                oldProduct.barcode != product.barcode
+            }
+            state.copy(history = listOf(product) + otherProducts)
         }
+        saveHistory()
+    }
+
+    // Syndmus: kasutaja kustutas ühe toote.
+    fun onDeleteProduct(barcode: String) {
+        _uiState.update { state ->
+            val remainingProducts = state.history.filter { product ->
+                product.barcode != barcode
+            }
+            state.copy(history = remainingProducts)
+        }
+        saveHistory()
+    }
+
+    // Syndmus: kasutaja kustutas kogu ajaloo.
+    fun onClearHistory() {
+        _uiState.update { state ->
+            state.copy(history = emptyList())
+        }
+        saveHistory()
+    }
+
+    // Salvestab praeguse ajaloo telefoni. Kutsutakse pärast iga muudatust.
+    private fun saveHistory() {
+        historyStorage.save(_uiState.value.history)
     }
 }
