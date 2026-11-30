@@ -17,10 +17,15 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-// Tooteleht (Daniil). Küsib Open Food Factsist toote ribakoodi järgi
-// ning näitab toote nime ja brändi. Ülejäänud andmed tulevad järgmistes etappides.
+// Tooteleht (Daniil). Küsib Open Food Factsist toote ribakoodi järgi,
+// näitab toote nime ja brändi ning annab leitud toote ajaloole.
+// Ülejäänud andmed tulevad järgmistes etappides.
 @Composable
-fun ProductScreen(barcode: String, onBack: () -> Unit) {
+fun ProductScreen(
+    barcode: String,
+    onBack: () -> Unit,
+    onProductLoaded: (Product) -> Unit
+) {
     // Kas päring käib veel?
     var isLoading by remember { mutableStateOf(true) }
     // Leitud toode. Null, kui toodet ei leitud või päring ebaõnnestus.
@@ -29,10 +34,16 @@ fun ProductScreen(barcode: String, onBack: () -> Unit) {
     // Käivitub, kui ekraan avaneb
     LaunchedEffect(barcode) {
         // Võrgupäring käib taustalõimes, et ekraan ei hangu
-        product = withContext(Dispatchers.IO) {
+        val loadedFromServer = withContext(Dispatchers.IO) {
             fetchProduct(barcode)
         }
+        product = loadedFromServer
         isLoading = false
+
+        if (loadedFromServer != null) {
+            // Anname toote ajaloole teada, ajalugu salvestab selle telefoni
+            onProductLoaded(loadedFromServer)
+        }
     }
 
     // Olekumuutujast ei saa otse kontrollida, kas see on null, seega kopeerime selle
