@@ -45,6 +45,19 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         saveHistory()
     }
 
+    // Syndmus: kasutaja vajutas "Võta tagasi". Toode läheb tagasi oma endisele kohale.
+    fun onRestoreProduct(product: Product, index: Int) {
+        _uiState.update { state ->
+            if (state.history.any { it.barcode == product.barcode }) {
+                state
+            } else {
+                val position = index.coerceIn(0, state.history.size)
+                state.copy(history = state.history.toMutableList().apply { add(position, product) })
+            }
+        }
+        saveHistory()
+    }
+
     // Syndmus: kasutaja kustutas kogu ajaloo.
     fun onClearHistory() {
         _uiState.update { state ->
