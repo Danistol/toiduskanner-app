@@ -220,9 +220,8 @@ fun ScannerScreen(onBarcodeFound: (String) -> Unit) {
             OutlinedTextField(
                 value = code,
                 onValueChange = {
-                    code = it.filter(Char::isDigit) // ainult numbrid
-                    manualError = false             // viga kaob, kui kasutaja parandab
                     code = it.filter(Char::isDigit).take(13) // ainult numbrid, kuni 13
+                    manualError = false // viga kaob, kui kasutaja parandab
                 },
                 label = { Text("Ribakood") },
                 isError = manualError,
