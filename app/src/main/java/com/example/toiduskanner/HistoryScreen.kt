@@ -99,7 +99,7 @@ fun HistoryScreen(
                         modifier = Modifier.weight(1f)
                     )
                     TextButton(onClick = { sortByName = !sortByName }) {
-                        Text(if (sortByName) "A-Z" else "Uusim")
+                        Text(if (sortByName) "A-Z" else "Uuemad enne")
                     }
                     TextButton(onClick = { showClearDialog = true }) {
                         Text("Kustuta kõik")
