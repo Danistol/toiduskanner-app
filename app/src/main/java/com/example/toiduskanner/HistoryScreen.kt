@@ -8,14 +8,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarDuration
@@ -101,9 +102,6 @@ fun HistoryScreen(
                     TextButton(onClick = { sortByName = !sortByName }) {
                         Text(if (sortByName) "A-Z" else "Uuemad enne")
                     }
-                    TextButton(onClick = { showClearDialog = true }) {
-                        Text("Kustuta kõik")
-                    }
                 }
 
                 if (shown.isEmpty()) {
@@ -111,7 +109,11 @@ fun HistoryScreen(
                 }
 
                 // LazyColumn joonistab ainult need read, mis mahuvad ekraanile
-                LazyColumn(modifier = Modifier.weight(1f)) {
+                LazyColumn(
+                    modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     // key aitab Compose'il pärast kustutamist read õigesti ära tunda
                     items(shown, key = { product -> product.barcode }) { product ->
                         HistoryRow(
@@ -119,7 +121,18 @@ fun HistoryScreen(
                             onOpen = { onOpenProduct(product.barcode) },
                             onDelete = { deleteWithUndo(product) }
                         )
-                        HorizontalDivider()
+                    }
+                    // "Kustuta kõik" on nimekirja lõpus ja hall, et seda kogemata ei vajutaks
+                    item {
+                        TextButton(
+                            onClick = { showClearDialog = true },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(
+                                "Kustuta kõik",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 }
             }
@@ -151,11 +164,10 @@ private fun HistoryRow(product: Product, onOpen: () -> Unit, onDelete: () -> Uni
         title = product.barcode
     }
 
+    // Iga toode on eraldi kaart
+    Card(modifier = Modifier.fillMaxWidth().clickable { onOpen() }) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onOpen() }
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         // Pisipilt; tühja URL-i või vea korral hall kast, et read jääksid joondatuks
@@ -178,6 +190,7 @@ private fun HistoryRow(product: Product, onOpen: () -> Unit, onDelete: () -> Uni
         TextButton(onClick = onDelete) {
             Text("Kustuta")
         }
+    }
     }
 }
 
