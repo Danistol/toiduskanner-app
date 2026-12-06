@@ -70,6 +70,7 @@ fun AppNav(appViewModel: AppViewModel = viewModel()) {
                     history = uiState.history,
                     onOpenProduct = { barcode -> navController.navigate("product/$barcode") },
                     onDeleteProduct = { barcode -> appViewModel.onDeleteProduct(barcode) },
+                    onRestoreProduct = { product, index -> appViewModel.onRestoreProduct(product, index) },
                     onClearHistory = { appViewModel.onClearHistory() }
                 )
             }
