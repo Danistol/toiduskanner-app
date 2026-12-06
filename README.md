@@ -2,13 +2,15 @@
 
 ## Kirjeldus
 
-Toiduskanner on Androidi rakendus, mis näitab toidupaki ribakoodi järgi toote andmeid. Ribakoodi saab skannida telefoni kaameraga või sisestada käsitsi. Tootelehel on toote nimi, bränd, koostis, allergeenid ja toitumisinfo 100 g kohta. Vaadatud tooted salvestuvad ajalukku, mis jääb telefoni alles ka pärast rakenduse sulgemist.
+Toiduskanner on Androidi rakendus, mis näitab toidupaki ribakoodi järgi toote andmeid. Ribakoodi saab skannida telefoni kaameraga või sisestada käsitsi. Tootelehel on toote pilt, nimi, bränd, Nutri-Score, allergeenid, koostis ja toiteväärtus 100 g kohta. Vaadatud tooted salvestuvad ajalukku, mis jääb telefoni alles ka pärast rakenduse sulgemist.
 
 Rakendus on mobiilrakenduste arendamise kursuse rühmatöö. Sellel on kolm osa:
 
 - Skanner: kaamerapilt, kaamera loa küsimine ja ribakoodi käsitsi sisestamine
-- Tooteleht: andmete küsimine Open Food Factsist ja nende näitamine
+- Tooteleht: andmete ja pildi küsimine Open Food Factsist ning nende näitamine, eraldi teated olukordadeks, kui internetti pole või toodet ei leitud
 - Ajalugu: vaadatud toodete nimekiri, mis salvestub telefoni, toote pisipilt, otsing, sorteerimine (uuemad enne või A-Z), ühe toote ja kogu ajaloo kustutamine
+
+Rakendusel on kaks värviteemat, hele ja tume. Teemat saab vahetada ülemise riba nupuga ja valik jääb meelde.
 
 ## Ekraanid
 
@@ -29,8 +31,11 @@ Rakendus on mobiilrakenduste arendamise kursuse rühmatöö. Sellel on kolm osa:
 - HttpURLConnection ja org.json (Androidi enda klassid) võrgupäringuks ja vastuse lugemiseks
 - Jetpack Compose (BOM 2026.02.01) ja Material 3 kasutajaliidese jaoks
 - Navigation Compose 2.10.2 ekraanide vahel liikumiseks
+- Activity Compose 1.8.0 Compose'i käivitamiseks ja kaamera loa küsimiseks
+- AndroidX Lifecycle ja ViewModel jagatud oleku hoidmiseks
+- Kotlini korutiinid ja StateFlow taustatöö ja oleku jaoks
 - CameraX 1.7.0 kaamerapildi jaoks
-- Coil 3.6.3 toote pisipildi laadimiseks ja vahemällu salvestamiseks
+- Coil 3.6.3 tootepildi ja pisipildi laadimiseks ning vahemällu salvestamiseks
 - SharedPreferences ajaloo salvestamiseks telefoni
 - ML Kit ribakoodi tuvastamiseks (tulemas)
 
@@ -47,14 +52,11 @@ Rakendus vajab internetiühendust ja kaamera luba. Emulaatoris saab ribakoodi k�
 ## Teadaolevad puudused
 
 - Skanner ei loe veel ribakoode kaamerapildist, ML Kit on tulemas. Seni sisestatakse kood käsitsi.
-- Tootepilti näidatakse ainult ajaloo nimekirjas, tootelehel mitte.
-- Koostis võib olla toote algkeeles (näiteks hispaania keeles), kui eestikeelset teksti pole.
-- Allergeenid on inglise keeles.
-- Kui internetti pole, ütleb rakendus "Toodet ei leitud", ka siis kui toode on olemas.
 - Käsitsi sisestatud ribakoodi pikkust ei kontrollita.
+- Koostis on eesti keeles, kui see on Open Food Factsis olemas, muidu inglise või toote algkeeles.
 
 ## Tegijad
 
 - Vaiko (vaikotuul): skanner
-- Daniil (Danistol): tooteleht
+- Daniil (Danistol): tooteleht, värviteemad
 - Tanel (W1ttyRat): ajalugu
