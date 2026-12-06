@@ -52,9 +52,7 @@ Rakendus vajab interneti체hendust ja kaamera luba. Emulaatoris saab ribakoodi k�
 
 ## Teadaolevad puudused
 
-- Skanner ei loe veel ribakoode kaamerapildist, ML Kit on tulemas. Seni sisestatakse kood k채sitsi.
-- K채sitsi sisestatud ribakoodi pikkust ei kontrollita.
-- Koostis on eesti keeles, kui see on Open Food Factsis olemas, muidu inglise v천i toote algkeeles.
+-  Koostis on eesti keeles, kui see on Open Food Factsis olemas, muidu inglise v천i toote algkeeles.
 
 ## Tegijad
 
