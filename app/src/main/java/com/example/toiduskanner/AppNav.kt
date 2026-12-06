@@ -61,7 +61,6 @@ fun AppNav(appViewModel: AppViewModel = viewModel()) {
             ) { entry ->
                 ProductScreen(
                     barcode = entry.arguments?.getString("barcode") ?: "",
-                    onBack = { navController.popBackStack() },
                     onProductLoaded = { product -> appViewModel.onProductLoaded(product) }
                 )
             }
