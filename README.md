@@ -16,6 +16,7 @@ Rakendusel on kaks värviteemat, hele ja tume. Teemat saab vahetada ülemise rib
 
 ![Skanner](ekraanipildid/skanner.png)
 ![Tooteleht](ekraanipildid/tooteleht.png)
+![Tooteleht tumeda teemaga](ekraanipildid/tooteleht_tume.png)
 ![Ajalugu](ekraanipildid/ajalugu.png)
 
 ## SDK
