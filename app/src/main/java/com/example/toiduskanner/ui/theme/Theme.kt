@@ -1,54 +1,74 @@
 package com.example.toiduskanner.ui.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+// Hele teema. Ekraanid kasutavad neid rolle, mitte värve otse.
+// Erandid on tootepildi valge taust ja Nutri-Score'i ametlikud värvid.
+// Card kasutab surfaceContainerHighest ja alumine riba surfaceContainer värvi.
+private val FreshColorScheme = lightColorScheme(
+    primary = FreshGreen,
     onPrimary = Color.White,
+    primaryContainer = FreshGreenLight,
+    onPrimaryContainer = FreshGreenDark,
+    secondary = FreshOrange,
     onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    secondaryContainer = FreshOrangeLight,
+    onSecondaryContainer = FreshOrangeDark,
+    background = FreshBackground,
+    onBackground = FreshText,
+    surface = FreshBackground,
+    onSurface = FreshText,
+    surfaceVariant = FreshCard,
+    onSurfaceVariant = FreshTextMuted,
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = FreshBackground,
+    surfaceContainer = FreshCard,
+    surfaceContainerHigh = FreshCardHigh,
+    surfaceContainerHighest = FreshCardHighest,
+    outline = FreshLine,
+    outlineVariant = FreshLineLight,
+    error = FreshError,
+    onError = Color.White
 )
 
+// Tume teema
+private val DarkColorScheme = darkColorScheme(
+    primary = DarkAccent,
+    onPrimary = DarkBackground,
+    primaryContainer = DarkAccentContainer,
+    onPrimaryContainer = DarkTextStrong,
+    secondary = DarkTextMuted,
+    onSecondary = DarkBackground,
+    secondaryContainer = DarkAccentContainer,
+    onSecondaryContainer = DarkTextStrong,
+    background = DarkBackground,
+    onBackground = DarkText,
+    surface = DarkBackground,
+    onSurface = DarkText,
+    surfaceVariant = DarkCardHigh,
+    onSurfaceVariant = DarkTextMuted,
+    surfaceContainerLowest = DarkBackground,
+    surfaceContainerLow = DarkCard,
+    surfaceContainer = DarkCard,
+    surfaceContainerHigh = DarkCardHigh,
+    surfaceContainerHighest = DarkCardHigh,
+    outline = DarkLine,
+    outlineVariant = DarkLineLight,
+    error = DarkError,
+    onError = DarkBackground
+)
+
+// darkTheme tuleb ViewModelist, kasutaja saab teemat ülemise riba nupuga vahetada
 @Composable
 fun ToiduskannerTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Telefoni taustapildi värvid välja, et äpp näeks igas telefonis ühtemoodi välja
-    dynamicColor: Boolean = false,
+    darkTheme: Boolean,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
+    val colorScheme = if (darkTheme) DarkColorScheme else FreshColorScheme
 
     MaterialTheme(
         colorScheme = colorScheme,
