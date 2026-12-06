@@ -222,6 +222,7 @@ fun ScannerScreen(onBarcodeFound: (String) -> Unit) {
                 onValueChange = {
                     code = it.filter(Char::isDigit) // ainult numbrid
                     manualError = false             // viga kaob, kui kasutaja parandab
+                    code = it.filter(Char::isDigit).take(13) // ainult numbrid, kuni 13
                 },
                 label = { Text("Ribakood") },
                 isError = manualError,

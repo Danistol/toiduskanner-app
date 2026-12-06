@@ -46,12 +46,10 @@ Rakendus vajab interneti체hendust ja kaamera luba. Emulaatoris saab ribakoodi k�
 
 ## Teadaolevad puudused
 
-- Skanner ei loe veel ribakoode kaamerapildist, ML Kit on tulemas. Seni sisestatakse kood k채sitsi.
 - Tootepilti n채idatakse ainult ajaloo nimekirjas, tootelehel mitte.
 - Koostis v천ib olla toote algkeeles (n채iteks hispaania keeles), kui eestikeelset teksti pole.
 - Allergeenid on inglise keeles.
 - Kui internetti pole, 체tleb rakendus "Toodet ei leitud", ka siis kui toode on olemas.
-- K채sitsi sisestatud ribakoodi pikkust ei kontrollita.
 
 ## Tegijad
 
