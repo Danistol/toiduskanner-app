@@ -1,12 +1,16 @@
 package com.example.toiduskanner
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
@@ -28,6 +32,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import coil3.compose.SubcomposeAsyncImage
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
@@ -44,15 +50,19 @@ fun HistoryScreen(
     // Kas "Kustuta kõik" kinnitusaken on praegu nähtav?
     var showClearDialog by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
+    // false = uusim eespool, true = nime järgi A-Z
+    var sortByName by remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
     // Otsing nime, brändi ja ribakoodi järgi
-    val shown = history.filter { product ->
+    val filtered = history.filter { product ->
         product.name.contains(query, ignoreCase = true) ||
             product.brand.contains(query, ignoreCase = true) ||
             product.barcode.contains(query)
     }
+
+    val shown = if (sortByName) filtered.sortedBy { it.name.lowercase() } else filtered
 
     // Kustutab toote ja pakub 5 sekundit "Võta tagasi" nuppu
     fun deleteWithUndo(product: Product) {
@@ -88,6 +98,9 @@ fun HistoryScreen(
                         singleLine = true,
                         modifier = Modifier.weight(1f)
                     )
+                    TextButton(onClick = { sortByName = !sortByName }) {
+                        Text(if (sortByName) "A-Z" else "Uusim")
+                    }
                     TextButton(onClick = { showClearDialog = true }) {
                         Text("Kustuta kõik")
                     }
@@ -145,6 +158,16 @@ private fun HistoryRow(product: Product, onOpen: () -> Unit, onDelete: () -> Uni
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        // Pisipilt; tühja URL-i või vea korral hall kast, et read jääksid joondatuks
+        SubcomposeAsyncImage(
+            model = product.imageUrl.ifBlank { null },
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.size(56.dp),
+            loading = { ThumbnailPlaceholder() },
+            error = { ThumbnailPlaceholder() }
+        )
+        Spacer(modifier = Modifier.width(12.dp))
         // weight(1f) annab tekstile kogu ruumi, mis nupust üle jääb
         Column(modifier = Modifier.weight(1f)) {
             Text(text = title, style = MaterialTheme.typography.bodyLarge)
@@ -156,6 +179,11 @@ private fun HistoryRow(product: Product, onOpen: () -> Unit, onDelete: () -> Uni
             Text("Kustuta")
         }
     }
+}
+
+@Composable
+private fun ThumbnailPlaceholder() {
+    Box(modifier = Modifier.size(56.dp).background(MaterialTheme.colorScheme.surfaceVariant))
 }
 
 // Küsib kinnitust enne kogu ajaloo kustutamist.
